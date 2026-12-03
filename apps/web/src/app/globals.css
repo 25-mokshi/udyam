@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-udyam-violet: #7955d9;
+  --color-udyam-violet-hover: #6744c6;
+  --color-udyam-lavender: #b9a5f5;
+  --color-udyam-dark-bg: #17151e;
+  --color-udyam-dark-card: #272331;
+  --color-udyam-dark-elevated: #312c3e;
+  --color-udyam-dark-border: rgba(185, 165, 245, 0.14);
+  --color-udyam-public-bg: #ffffff;
+  --color-udyam-public-subtle: #f7f6fa;
+  --color-udyam-ink: #111111;
+  --color-udyam-muted: #686873;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom subtle scrollbars for dark dashboard panels */
+.dark-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.dark-scrollbar::-webkit-scrollbar-track {
+  background: #17151e;
+}
+
+.dark-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(185, 165, 245, 0.22);
+  border-radius: 9999px;
+}
+
+.dark-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(185, 165, 245, 0.4);
+}
