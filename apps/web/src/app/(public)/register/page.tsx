@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, CheckCircle2, Eye, EyeOff, Info, ShieldAlert } from "lucide-react";
+import { ArrowRight, CheckCircle2, Eye, EyeOff, ShieldAlert } from "lucide-react";
 import { Button, Card } from "@/components/ui/primitives";
 import { useUdyam } from "@/context/udyam-context";
 import type { UserRole } from "@/types/udyam";
@@ -76,7 +76,7 @@ export default function RegisterPage() {
       <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
         <Card surface="light" className="p-6 sm:p-9">
           <p className="text-xs font-semibold uppercase tracking-widest text-[#7955D9]">
-            Onboarding · UN SDG 08 Platform
+            Welcome to UDYAM
           </p>
           <h1 className="mt-2 text-2xl font-bold text-[#111111] sm:text-3xl">
             Create your UDYAM account
@@ -84,15 +84,6 @@ export default function RegisterPage() {
           <p className="mt-2 text-sm text-[#686873]">
             Start discovering verified client briefs or onboarding as an operator or reviewer.
           </p>
-
-          <div className="mt-5 flex items-start gap-2.5 rounded-xl border border-[#7955D9]/25 bg-[#F7F6FA] p-3.5 text-xs text-[#686873]">
-            <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#7955D9]" aria-hidden="true" />
-            <p>
-              Registration here creates a temporary in-browser preview profile. Production
-              account creation, email verification, and role permissions will be enforced by
-              the NestJS backend.
-            </p>
-          </div>
 
           {successMsg ? (
             <div
@@ -185,8 +176,7 @@ export default function RegisterPage() {
                 </option>
               </select>
               <p className="mt-1 text-xs text-[#686873]">
-                Elevated roles (Operator / Reviewer / Admin) require backend approval in
-                production.
+                Choose the workspace that best matches what you do.
               </p>
             </div>
 
@@ -220,7 +210,7 @@ export default function RegisterPage() {
             </div>
 
             <Button type="submit" variant="primary" surface="light" size="lg" className="w-full">
-              Create Preview Account
+              Create Account
               <ArrowRight className="h-4 w-4" />
             </Button>
           </form>
