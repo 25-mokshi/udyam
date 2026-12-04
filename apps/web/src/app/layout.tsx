@@ -3,9 +3,8 @@ import { UdyamProvider } from "@/context/udyam-context";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "UDYAM — Skills-to-Portfolio & Client Delivery Platform",
-  description:
-    "Discover verified client briefs, deliver structured milestones, receive expert review, and build proof-of-work portfolios aligned with UN SDG 08.",
+  title: "UDYAM — Find projects. Build together.",
+  description: "Discover projects, collaborate with people, and show what you can do with UDYAM.",
 };
 
 export default function RootLayout({
