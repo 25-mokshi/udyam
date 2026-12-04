@@ -14,7 +14,6 @@ export default function OperatorBriefsPage() {
   const [title, setTitle] = useState("");
   const [clientName, setClientName] = useState("");
   const [sector, setSector] = useState("Rural Enterprise & Livelihoods");
-  const [sdgTag, setSdgTag] = useState("SDG 08.3 · SME Productivity");
   const [summary, setSummary] = useState("");
   const [scope, setScope] = useState("");
   const [difficulty, setDifficulty] = useState<BriefDifficulty>("intermediate");
@@ -53,7 +52,7 @@ export default function OperatorBriefsPage() {
       title,
       clientName,
       sector,
-      sdgTag,
+      sdgTag: "",
       summary,
       scope: scope || summary,
       difficulty,
@@ -102,7 +101,6 @@ export default function OperatorBriefsPage() {
                     {brief.code}
                   </span>
                   <StatusPill status={brief.status} surface="dark" />
-                  <span className="text-xs text-zinc-400">{brief.sdgTag}</span>
                 </div>
                 <h2 className="mt-2 text-xl font-bold text-white">{brief.title}</h2>
                 <p className="mt-0.5 text-xs text-zinc-400">
@@ -222,18 +220,6 @@ export default function OperatorBriefsPage() {
                 <option value="intermediate">Intermediate</option>
                 <option value="advanced">Advanced</option>
               </select>
-            </div>
-            <div>
-              <label htmlFor="brf-sdg" className="block text-xs font-semibold text-zinc-200">
-                SDG 08 Tag
-              </label>
-              <input
-                id="brf-sdg"
-                type="text"
-                value={sdgTag}
-                onChange={(e) => setSdgTag(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-white/15 bg-[#17151E] px-3 py-2 text-sm text-white focus:border-[#7955D9] focus:outline-none"
-              />
             </div>
           </div>
 
