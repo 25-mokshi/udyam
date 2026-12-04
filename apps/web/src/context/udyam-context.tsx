@@ -178,7 +178,7 @@ export function UdyamProvider({ children }: { children: React.ReactNode }) {
     requireClientConsentForPortfolio: true,
     allowPublicOpportunityBrowsing: true,
     minEvidenceCriteriaPassRate: 80,
-    sdgReportingEnabled: true,
+    sdgReportingEnabled: false,
     apiMode: "synthetic_mock",
   });
   const [session, setSession] = useState<AuthSession | null>(null);
@@ -232,22 +232,20 @@ export function UdyamProvider({ children }: { children: React.ReactNode }) {
     if (session?.user) {
       return users.find((u) => u.id === session.user.id) ?? session.user;
     }
-    return (
-      users[0] ?? {
-        id: "usr-part-01",
-        name: "Aarav Deshmukh",
-        email: "aarav.deshmukh@example.edu",
-        role: "participant",
-        organization: "Pune Institute of Applied Technology",
-        title: "Participant Fellow",
-        avatarInitials: "AD",
-        skills: ["TypeScript", "React"],
-        status: "active",
-        sdgFocus: "SDG 08",
-        joinedAt: "2026-09-14",
-        bio: "",
-      }
-    );
+    return {
+      id: "guest",
+      name: "Guest",
+      email: "",
+      role: "participant",
+      organization: "",
+      title: "",
+      avatarInitials: "GU",
+      skills: [],
+      status: "active",
+      sdgFocus: "",
+      joinedAt: "",
+      bio: "",
+    };
   }, [session, users]);
 
   const persistRole = (role: UserRole) => {
@@ -320,7 +318,7 @@ export function UdyamProvider({ children }: { children: React.ReactNode }) {
       avatarInitials: initials || "UD",
       skills: ["Communication", "Problem Solving"],
       status: "active",
-      sdgFocus: "SDG 08 — Decent Work & Economic Growth",
+      sdgFocus: "",
       joinedAt: new Date().toISOString().slice(0, 10),
       bio: "Created in frontend demonstration preview.",
     };
@@ -812,7 +810,7 @@ export function UdyamProvider({ children }: { children: React.ReactNode }) {
         avatarInitials: initials || "UD",
         skills: ["Onboarding"],
         status: "invited",
-        sdgFocus: "SDG 08",
+        sdgFocus: "",
         joinedAt: new Date().toISOString().slice(0, 10),
         bio: "Invited via Administrator workspace.",
       };
