@@ -20,7 +20,7 @@ export default function AdminDashboardPage() {
     <DashboardShell
       roleScope="admin"
       pageTitle="Platform Administration & Oversight"
-      pageSubtitle="Govern user roles, verify consent policies, and monitor delivery telemetry."
+      pageSubtitle="Govern user roles, verify consent policies, and monitor UN SDG 08 delivery telemetry."
       headerActions={
         <>
           <Link href="/admin/users">

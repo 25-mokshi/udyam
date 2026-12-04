@@ -48,7 +48,7 @@ export default function OpportunityDetailPage() {
           <Card surface="light" className="mt-5 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="rounded-full bg-[#7955D9]/10 px-3 py-1 text-xs font-semibold text-[#5C3BB8]">
-                {opp.type} · {opp.trackLabel}
+                {opp.type} · {opp.sdgAlignment}
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
                 <ShieldCheck className="h-4 w-4" />
@@ -123,7 +123,7 @@ export default function OpportunityDetailPage() {
           <Card surface="light" className="mt-5 p-6 sm:p-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="font-mono text-xs font-semibold text-[#7955D9]">
-                {brief.code} · {brief.categoryTag}
+                {brief.code} · {brief.sdgTag}
               </span>
               <StatusPill status={brief.status} surface="light" />
             </div>
