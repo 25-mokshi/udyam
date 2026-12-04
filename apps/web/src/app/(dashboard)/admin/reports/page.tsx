@@ -46,7 +46,7 @@ export default function AdminReportsPage() {
   const handleExportCsv = () => {
     const rows = [
       ["Metric", "Value", "Notes"],
-      ["Total Synthetic Briefs", String(briefs.length), "SDG 08 Catalog"],
+      ["Total Synthetic Briefs", String(briefs.length), "Client Brief Catalog"],
       ["Total Projects", String(projects.length), "Assigned Cohorts"],
       ["Total Evidence Submissions", String(evidence.length), "Proof Artifacts"],
       ["Total Reviews Recorded", String(reviews.length), "Reviewer Decisions"],
@@ -61,7 +61,7 @@ export default function AdminReportsPage() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = "udyam-synthetic-sdg08-report.csv";
+    link.download = "udyam-synthetic-delivery-report.csv";
     link.click();
     URL.revokeObjectURL(url);
   };
@@ -69,7 +69,7 @@ export default function AdminReportsPage() {
   return (
     <DashboardShell
       roleScope="admin"
-      pageTitle="Platform Oversight & SDG 08 Reporting"
+      pageTitle="Platform Oversight & Reporting"
       pageSubtitle="Track delivery funnel conversion from brief discovery to consent-approved portfolio proofs (synthetic development metrics)."
       headerActions={
         <Button variant="primary" surface="dark" onClick={handleExportCsv}>
@@ -102,9 +102,9 @@ export default function AdminReportsPage() {
         </Card>
 
         <Card surface="dark" className="p-6 lg:col-span-5">
-          <h2 className="text-lg font-semibold text-white">SDG 08 Brief Alignment</h2>
+          <h2 className="text-lg font-semibold text-white">Brief Category Breakdown</h2>
           <p className="mt-1 text-xs text-zinc-400">
-            Distribution of client briefs across UN SDG 08 targets.
+            Distribution of client briefs across sectors and delivery tracks.
           </p>
           <div className="mt-5 space-y-3">
             {briefs.map((brief) => (
@@ -117,7 +117,7 @@ export default function AdminReportsPage() {
                   <span className="text-[11px] text-zinc-400">{brief.sector}</span>
                 </div>
                 <p className="mt-1 text-sm font-semibold text-white">{brief.title}</p>
-                <p className="mt-1 text-xs text-emerald-300">{brief.sdgTag}</p>
+                <p className="mt-1 text-xs text-emerald-300">{brief.categoryTag}</p>
               </div>
             ))}
           </div>

@@ -17,7 +17,7 @@ export default function AdminSettingsPage() {
   const [publicBrowsing, setPublicBrowsing] = useState(
     settings.allowPublicOpportunityBrowsing
   );
-  const [sdgEnabled, setSdgEnabled] = useState(settings.sdgReportingEnabled);
+  const [impactEnabled, setImpactEnabled] = useState(settings.impactTaggingEnabled);
   const [savedBanner, setSavedBanner] = useState(false);
 
   const handleSave = (e: React.FormEvent) => {
@@ -27,7 +27,7 @@ export default function AdminSettingsPage() {
       minEvidenceCriteriaPassRate: passRate,
       requireClientConsentForPortfolio: requireConsent,
       allowPublicOpportunityBrowsing: publicBrowsing,
-      sdgReportingEnabled: sdgEnabled,
+      impactTaggingEnabled: impactEnabled,
     });
     setSavedBanner(true);
     setTimeout(() => setSavedBanner(false), 2500);
@@ -123,16 +123,16 @@ export default function AdminSettingsPage() {
               <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 bg-[#17151E] p-4">
                 <input
                   type="checkbox"
-                  checked={sdgEnabled}
-                  onChange={(e) => setSdgEnabled(e.target.checked)}
+                  checked={impactEnabled}
+                  onChange={(e) => setImpactEnabled(e.target.checked)}
                   className="mt-0.5 accent-[#7955D9]"
                 />
                 <div>
                   <p className="text-sm font-semibold text-white">
-                    Enable UN SDG 08 Impact Tagging
+                    Enable Delivery Track Tagging
                   </p>
                   <p className="mt-0.5 text-xs text-zinc-400">
-                    Requires SDG 08 sub-target metadata on all new client briefs.
+                    Requires category and track metadata on all new client briefs.
                   </p>
                 </div>
               </label>

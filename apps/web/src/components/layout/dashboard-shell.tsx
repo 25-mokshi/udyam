@@ -61,7 +61,7 @@ const ROLE_META: Record<
   admin: {
     label: "Administrator",
     homePath: "/admin",
-    description: "Manage users, role governance, SDG 08 reports & platform settings",
+    description: "Manage users, role governance, delivery reports & platform settings",
   },
 };
 
@@ -517,7 +517,7 @@ export function DashboardShell({
             <div className="mb-7 flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end">
               <div>
                 <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-[#B9A5F5]/25 bg-[#272331] px-3 py-1 text-[11px] font-medium text-[#B9A5F5]">
-                  <span>UN SDG 08 · {ROLE_META[roleScope].label}</span>
+                  <span>UDYAM · {ROLE_META[roleScope].label}</span>
                   <span className="text-zinc-500">•</span>
                   <span>Synthetic Demo Data</span>
                 </div>

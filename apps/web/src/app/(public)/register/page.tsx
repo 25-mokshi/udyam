@@ -76,7 +76,7 @@ export default function RegisterPage() {
       <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8">
         <Card surface="light" className="p-6 sm:p-9">
           <p className="text-xs font-semibold uppercase tracking-widest text-[#7955D9]">
-            Onboarding · UN SDG 08 Platform
+            Onboarding · UDYAM Platform
           </p>
           <h1 className="mt-2 text-2xl font-bold text-[#111111] sm:text-3xl">
             Create your UDYAM account

@@ -12,7 +12,7 @@ export interface User {
   avatarInitials: string;
   skills: string[];
   status: AccountStatus;
-  sdgFocus: string;
+  focusArea: string;
   joinedAt: string;
   bio: string;
 }
@@ -32,7 +32,7 @@ export interface ClientBrief {
   title: string;
   clientName: string;
   sector: string;
-  sdgTag: string;
+  categoryTag: string;
   summary: string;
   scope: string;
   difficulty: BriefDifficulty;
@@ -167,7 +167,7 @@ export interface VerifiedOpportunity {
   location: string;
   workMode: "Remote" | "Hybrid" | "On-site";
   type: OpportunityType;
-  sdgAlignment: string;
+  trackLabel: string;
   compensation: string;
   requiredProofCount: number;
   skills: string[];
@@ -193,7 +193,7 @@ export interface PlatformSettings {
   requireClientConsentForPortfolio: boolean;
   allowPublicOpportunityBrowsing: boolean;
   minEvidenceCriteriaPassRate: number;
-  sdgReportingEnabled: boolean;
+  impactTaggingEnabled: boolean;
   apiMode: "synthetic_mock" | "nestjs_rest";
 }
 

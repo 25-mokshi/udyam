@@ -44,7 +44,7 @@ export default function PublicOpportunitiesPage() {
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-[#7955D9]">
-                SDG 08 Public Directory · Synthetic Sample Listings
+                Public Directory · Synthetic Sample Listings
               </p>
               <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#111111]">
                 Verified Opportunities & Client Briefs
@@ -209,7 +209,7 @@ export default function PublicOpportunitiesPage() {
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-mono text-xs font-semibold text-[#7955D9]">
-                        {brief.code} · {brief.sdgTag}
+                        {brief.code} · {brief.categoryTag}
                       </span>
                       <StatusPill status={brief.status} surface="light" />
                     </div>

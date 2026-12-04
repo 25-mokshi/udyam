@@ -7,21 +7,22 @@ import { BrandLogo } from "@/components/shared/brand-logo";
 import { Button } from "@/components/ui/primitives";
 
 const NAV_LINKS = [
+  { href: "/", label: "Home" },
   { href: "/#how-it-works", label: "How It Works" },
-  { href: "/#roles", label: "Platform Roles" },
+  { href: "/#roles", label: "Workspaces" },
   { href: "/opportunities", label: "Opportunities" },
-  { href: "/#portfolio-showcase", label: "Proof Showcase" },
+  { href: "/#portfolio-showcase", label: "Showcase" },
 ];
 
 export function PublicNavbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#111111]/8 bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 border-b border-[#111111]/6 bg-white/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <BrandLogo theme="light" />
 
-        <nav className="hidden items-center gap-8 md:flex" aria-label="Public Navigation">
+        <nav className="hidden items-center gap-7 md:flex" aria-label="Public Navigation">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
@@ -33,15 +34,20 @@ export function PublicNavbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex">
           <Link href="/login">
-            <Button variant="ghost" surface="light" size="md">
-              Log In
+            <Button variant="ghost" surface="light" size="sm" className="px-4 text-sm font-medium text-[#111111]">
+              Login
             </Button>
           </Link>
           <Link href="/register">
-            <Button variant="primary" surface="light" size="md">
-              Get Started
+            <Button
+              variant="primary"
+              surface="light"
+              size="sm"
+              className="rounded-full bg-[#111111] px-5 py-2 text-sm hover:bg-[#7955D9]"
+            >
+              Sign Up
             </Button>
           </Link>
         </div>
@@ -59,7 +65,7 @@ export function PublicNavbar() {
 
       {mobileOpen ? (
         <div className="border-t border-[#111111]/8 bg-white px-4 py-4 md:hidden">
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.href}
@@ -72,13 +78,13 @@ export function PublicNavbar() {
             ))}
             <div className="mt-2 flex flex-col gap-2 border-t border-[#111111]/8 pt-3">
               <Link href="/login" onClick={() => setMobileOpen(false)}>
-                <Button variant="outline" surface="light" className="w-full">
-                  Log In
+                <Button variant="outline" surface="light" className="w-full rounded-full">
+                  Login
                 </Button>
               </Link>
               <Link href="/register" onClick={() => setMobileOpen(false)}>
-                <Button variant="primary" surface="light" className="w-full">
-                  Create Account
+                <Button variant="primary" surface="light" className="w-full rounded-full">
+                  Sign Up
                 </Button>
               </Link>
             </div>

@@ -31,7 +31,7 @@ interface CreateBriefInput {
   title: string;
   clientName: string;
   sector: string;
-  sdgTag: string;
+  categoryTag: string;
   summary: string;
   scope: string;
   difficulty: BriefDifficulty;
@@ -178,7 +178,7 @@ export function UdyamProvider({ children }: { children: React.ReactNode }) {
     requireClientConsentForPortfolio: true,
     allowPublicOpportunityBrowsing: true,
     minEvidenceCriteriaPassRate: 80,
-    sdgReportingEnabled: true,
+    impactTaggingEnabled: true,
     apiMode: "synthetic_mock",
   });
   const [session, setSession] = useState<AuthSession | null>(null);
@@ -243,7 +243,7 @@ export function UdyamProvider({ children }: { children: React.ReactNode }) {
         avatarInitials: "AD",
         skills: ["TypeScript", "React"],
         status: "active",
-        sdgFocus: "SDG 08",
+        focusArea: "Product & Delivery",
         joinedAt: "2026-09-14",
         bio: "",
       }
@@ -320,7 +320,7 @@ export function UdyamProvider({ children }: { children: React.ReactNode }) {
       avatarInitials: initials || "UD",
       skills: ["Communication", "Problem Solving"],
       status: "active",
-      sdgFocus: "SDG 08 — Decent Work & Economic Growth",
+      focusArea: "Applied Skill Delivery",
       joinedAt: new Date().toISOString().slice(0, 10),
       bio: "Created in frontend demonstration preview.",
     };
@@ -524,7 +524,7 @@ export function UdyamProvider({ children }: { children: React.ReactNode }) {
         title: input.title.trim(),
         clientName: input.clientName.trim(),
         sector: input.sector.trim(),
-        sdgTag: input.sdgTag.trim(),
+        categoryTag: input.categoryTag.trim(),
         summary: input.summary.trim(),
         scope: input.scope.trim(),
         difficulty: input.difficulty,
@@ -742,7 +742,7 @@ export function UdyamProvider({ children }: { children: React.ReactNode }) {
             evidenceId: targetEvidence.id,
             title: targetEvidence.title,
             clientName: brief.clientName,
-            sector: `${brief.sector} · ${brief.sdgTag.split("·")[0].trim()}`,
+            sector: `${brief.sector} · ${brief.categoryTag.split("·")[0].trim()}`,
             outcomeSummary: targetEvidence.summary,
             verifiedSkills: brief.skillsRequired,
             reviewerBadge: `Verified by ${activeUser.name} · Score ${input.score}/100`,
@@ -812,7 +812,7 @@ export function UdyamProvider({ children }: { children: React.ReactNode }) {
         avatarInitials: initials || "UD",
         skills: ["Onboarding"],
         status: "invited",
-        sdgFocus: "SDG 08",
+        focusArea: "General Delivery",
         joinedAt: new Date().toISOString().slice(0, 10),
         bio: "Invited via Administrator workspace.",
       };
