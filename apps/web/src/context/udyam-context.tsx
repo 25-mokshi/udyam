@@ -320,7 +320,7 @@ export function UdyamProvider({ children }: { children: React.ReactNode }) {
       status: "active",
       sdgFocus: "",
       joinedAt: new Date().toISOString().slice(0, 10),
-      bio: "Created in frontend demonstration preview.",
+      bio: "",
     };
 
     setUsers((prev) => [newUser, ...prev]);
