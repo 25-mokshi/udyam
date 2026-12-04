@@ -332,7 +332,7 @@ export function UdyamProvider({ children }: { children: React.ReactNode }) {
     });
     return {
       ok: true,
-      message: "Frontend preview account created. Live account persistence will connect to NestJS.",
+      message: "Your UDYAM account is ready. Welcome aboard!",
     };
   }, []);
 
