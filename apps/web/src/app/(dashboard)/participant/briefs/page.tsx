@@ -99,7 +99,7 @@ export default function ParticipantBriefsPage() {
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-xs font-semibold text-[#B9A5F5]">
-                      {brief.code} · {brief.sdgTag}
+                      {brief.code}
                     </span>
                     <StatusPill status={brief.status} surface="dark" />
                   </div>
